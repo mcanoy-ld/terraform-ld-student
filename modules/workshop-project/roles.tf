@@ -45,6 +45,16 @@ resource "launchdarkly_custom_role" "admin" {
 
   policy_statements {
     resources = [
+      "proj/${local.project_key}:context-kind/*"
+    ]
+    actions = [
+      "*"
+    ]
+    effect = "allow"
+  }
+
+  policy_statements {
+    resources = [
       "proj/${local.project_key}:env/*:destination/*"
     ]
     actions = [
